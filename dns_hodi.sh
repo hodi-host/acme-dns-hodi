@@ -114,7 +114,9 @@ _hodi_zone() {
       return 1
     fi
     if _hodi_api GET "/domains/$_hodi_h/dns?type=TXT&name=_acme-challenge.$_hodi_h"; then
-      _hodi_zone="$_hodi_h"
+      # The API answers with the zone it really used (it drops a leading "www.").
+      _hodi_zone="$(echo "$_hodi_response" | _egrep_o '"zone" *: *"[^"]*"' | _head_n 1 | cut -d '"' -f 4)"
+      [ -n "$_hodi_zone" ] || _hodi_zone="$_hodi_h"
       return 0
     fi
     # Anything but "this is not one of your zones" stops the search (bad key, rate limit...).

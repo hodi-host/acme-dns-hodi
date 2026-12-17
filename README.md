@@ -28,6 +28,11 @@ acme.sh saves the key in its account config: renewals need nothing more.
 
 ## 2b. certbot
 
+With certbot installed by pip (or in Docker), prefer the real plugin:
+[certbot-dns-hodi](https://github.com/hodi-host/certbot-dns-hodi) (`pip install
+certbot-dns-hodi`). The hook below is for certbot installed with snap, which does not see pip
+packages.
+
 ```sh
 sudo install -d -m 755 /opt/acme-dns-hodi /etc/hodi
 sudo install -m 755 dns_hodi.sh hodi-hook.sh /opt/acme-dns-hodi/
